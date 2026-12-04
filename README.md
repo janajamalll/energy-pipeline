@@ -1,7 +1,140 @@
-# energy-pipeline
+# Energy Pipeline
 
-## TP0 - Question 1
+## Description
 
-We keep data/frozen/ because it contains the original data we need. We don't keep data/processed/ because we can generate it again by running the pipeline.
+In this project, we work with electricity consumption data from Provence-Alpes-Côte d'Azur and weather data from Marseille. The idea is to clean both datasets and combine them into one table with one row per hour.
 
-You will write this README in TP1.
+## Data sources
+
+- Electricity consumption: ODRÉ (éCO2mix)
+- Weather: Open-Meteo
+
+The two CSV files we use are already in the `data/frozen/` folder.
+
+## Installation
+
+First, download the project from GitHub and open the `energy-pipeline` folder in VS Code. Then open a terminal (Terminal > New Terminal).
+
+There are two ways to set up the environment, with uv or with Conda. I used uv for this project.
+
+### With uv
+
+If you don't have uv installed, you can install it by following the instructions here: https://docs.astral.sh/uv/.
+
+Once uv is installed, type this in the terminal:
+
+```
+uv sync
+```
+
+This creates the environment and installs the libraries that we need for the project.
+
+To make sure everything works, run:
+
+```
+uv run python check_setup.py
+```
+
+### With Conda
+
+If you use Anaconda instead, open Anaconda Prompt and go to the project folder. Run these commands:
+
+```
+conda create -n mlops python=3.12 -y
+conda activate mlops
+python -m pip install --upgrade pip
+pip install -e . --group dev
+```
+
+Here we create a new environment, activate it and install the libraries.
+
+To check the installation:
+
+```
+python check_setup.py
+```
+
+For both methods, if everything is working, you should get the message:
+
+```
+All good. You are ready for TP1.
+```
+
+## Check and format the code
+
+We use Ruff to check if there are problems in our code, like unused imports for example.
+
+```
+uv run ruff check
+```
+
+We can also use it to format the code:
+
+```
+uv run ruff format
+```
+
+If you are using Conda, just remove `uv run` from the commands.
+
+## Run the project
+
+To see the result of our cleaning and joining functions, copy this command into the terminal:
+
+```
+uv run python -c "
+import pandas as pd
+from energy_pipeline.config import load_config
+from energy_pipeline.transform import clean_consumption, clean_weather, build_hourly_table
+
+config = load_config()
+raw1 = pd.read_csv(config.data_dir / 'frozen' / 'consumption_paca.csv', sep=';')
+raw2 = pd.read_csv(config.data_dir / 'frozen' / 'weather_marseille.csv')
+
+consumption = clean_consumption(raw1)
+weather = clean_weather(raw2)
+
+hourly = build_hourly_table(consumption, weather)
+print(hourly.shape)
+print(hourly.head(3))
+"
+```
+
+Here we read the two CSV files, clean each dataset separately and then join them using the timestamp. We print the shape and the first 3 rows to check the result.
+
+Normally we should get 18190 rows and 9 columns.
+
+For Conda, use the same command without `uv run` and make sure the environment is activated.
+
+## Tests
+
+We created 4 tests.
+To run the tests, type in the terminal:
+
+With uv:
+
+```
+uv run pytest
+```
+
+With Conda:
+
+```
+pytest
+```
+
+All 4 tests should pass.
+
+## Output columns
+
+| Column | Meaning |
+|---|---|
+| timestamp | Date and hour in UTC |
+| consumption_mw | Average consumption per hour in MW |
+| solar_mw | Average solar power in MW |
+| wind_mw | Average wind power in MW |
+| hydro_mw | Average hydroelectric power in MW |
+| thermal_mw | Average thermal power in MW |
+| temperature_c | Temperature in °C |
+| wind_kmh | Wind speed in km/h |
+| humidity_pct | Humidity in % |
+
