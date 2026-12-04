@@ -1,3 +1,12 @@
+# TP1 - Answers
+
+Name: Jana AL Jamal
+M2 SID - Processus Data
+
+Github repository:
+https://github.com/janajamalll/energy-pipeline
+
+
 # TP1
 ## Partie 1 
 # 1,3 
