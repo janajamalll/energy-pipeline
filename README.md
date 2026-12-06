@@ -138,3 +138,24 @@ All 4 tests should pass.
 | wind_kmh | Wind speed in km/h |
 | humidity_pct | Humidity in % |
 
+
+
+## TP2 - Data pipeline
+
+The pipeline follows these steps:
+
+ingest -> validate -> transform -> validate -> save
+
+To run the pipeline with the frozen data:
+
+```bash
+uv run python -m energy_pipeline.pipeline --source frozen
+```
+
+To run it with data from the APIs:
+
+```bash
+uv run python -m energy_pipeline.pipeline --source api --days 10
+```
+
+We can run the pipeline multiple times without creating duplicates because we keep only one row for each timestamp.

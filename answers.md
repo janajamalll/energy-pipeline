@@ -43,3 +43,45 @@ It solves the problem we had in step 1 when running the same cell several times 
 It checks that each timestamp appears only once in both tables. If there are duplicates, it gives an error instead of creating extra rows when joining the tables.
 
 Using local time could cause problems because some hours can be missing or repeated when the clocks change. For example, two different measurements could have the same timestamp and our function could remove one of them thinking it's a duplicate. This could also affect the hourly averages and the join with the weather data. Using UTC avoids these problems because there is no change between summer and winter time.
+
+## TP2
+
+
+## TP2
+
+### Question 1
+
+- Données temps réel: recent data that has not been fully verified yet.
+- Données consolidées: data that has been checked and corrected but can still be updated.
+- Données définitives: final data that has been fully verified.
+
+For a report, the most reliable data is the definitive data because it has already been checked and corrected.
+
+### Question 2
+
+The most recent weather measurements may not yet be
+available because they have not been collected or
+published.
+
+The line df.dropna(subset=["temperature_c"]) in
+clean_weather removes rows with missing temperature values.
+
+### Question 3
+
+If the range is too narrow, some values that are actually correct could be considered as errors. But if it is too wide, we might not detect some abnormal consumption values because they would still be inside the range.
+
+### Question 4
+
+With strict=True, we only accept the columns defined in our schema. So if the API adds a new column or changes the name of an existing one, the validation will fail. This helps us detect changes in the structure of the data.
+
+### Question 5
+
+With CSV, we lost the original type of the columns, for example the timestamp was read as text. With Parquet, we can see that the timestamp is still a datetime with the UTC timezone, so we don't have to convert it again.
+
+### Question 6
+
+For example, if we get very few rows after joining the two tables, it could mean that the timestamps didn't match and we lost a lot of data during the join.
+
+### Question 7
+
+We keep the new row because the old value is not necessarily the most accurate. It could have been a donnée temps réel that was corrected later and became a donnée consolidée or définitive.
