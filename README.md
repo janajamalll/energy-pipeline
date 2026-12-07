@@ -161,3 +161,12 @@ uv run python -m energy_pipeline.pipeline --source api --days 10
 ```
 
 We can run the pipeline multiple times without creating duplicates because we keep only one row for each timestamp.
+
+## TP3
+## Automation
+
+- Every time we push something or create a pull request, GitHub automatically runs Ruff to check the code and its formatting, and Pytest to run our tests.
+- In TP3, we added a new test to check that negative wind speeds are removed. We now have 11 tests in total, and they all pass.
+- Every morning at 05:17 UTC, the pipeline runs automatically to get the data from the last 10 days and update our table if needed.
+- We can also run the refresh workflow manually from GitHub.
+- We can check if everything worked by going to the Actions tab on GitHub.

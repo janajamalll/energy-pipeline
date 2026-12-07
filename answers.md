@@ -96,3 +96,24 @@ I think it's better to use --locked on the server because we want to run the pro
 
 - The paths used in the notebook were specific to our computer and so the server wouldn't be able to find the files
 - Some libraries, like seaborn, were missing and the server would not know which libraries or versions to install
+
+### Question 3
+
+GitHub Actions ran the tests automatically when we pushed our changes. It showed us that something was wrong before merging, so we could fix it without affecting main.
+
+### Question 4
+
+Thanks to idempotence, we can run the pipeline multiple times without getting duplicate data. We take 10 days instead of just one because the data from previous days might have been modified or corrected.
+
+### Question 5
+
+There is no point in creating a commit if nothing has changed. It would just add unnecessary commits to the history.
+
+### Question 6
+
+- Git keeps previous versions of the files, so the repository would take up more and more space.
+- If we have a lot of data that changes frequently, pushing and pulling would take more time.
+
+### Question 7
+
+Even if we delete the file, the key can still be found in the previous commits because Git keeps the history. The only solution is to disable the old key and create a new one.
