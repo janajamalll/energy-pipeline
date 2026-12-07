@@ -59,6 +59,7 @@ def clean_weather(raw: pd.DataFrame) -> pd.DataFrame:
         df[column] = pd.to_numeric(df[column], errors="coerce")
 
     df = df.dropna(subset=["temperature_c"])
+    df = df[~(df["wind_kmh"] < 0)]
     df = df.drop_duplicates("timestamp")
 
     df = df[["timestamp", "temperature_c", "wind_kmh", "humidity_pct"]]
