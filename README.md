@@ -1,4 +1,6 @@
 # Energy Pipeline
+![tests](https://github.com/janajamalll/energy-pipeline/actions/workflows/tests.yml/badge.svg)
+
 
 ## Description
 

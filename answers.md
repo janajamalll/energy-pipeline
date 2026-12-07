@@ -84,3 +84,15 @@ For example, if we get very few rows after joining the two tables, it could mean
 ### Question 7
 
 We keep the new row because the old value is not necessarily the most accurate. It could have been a donnée temps réel that was corrected later and became a donnée consolidée or définitive.
+
+
+## TP3
+
+### Question 1
+
+I think it's better to use --locked on the server because we want to run the project with the same library versions we used before. if not, the server might install different versions and the code might not work the same way
+
+### Question 2
+
+- The paths used in the notebook were specific to our computer and so the server wouldn't be able to find the files
+- Some libraries, like seaborn, were missing and the server would not know which libraries or versions to install
