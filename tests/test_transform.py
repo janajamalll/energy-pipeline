@@ -2,6 +2,7 @@ import pandas as pd
 
 from energy_pipeline.transform import clean_consumption, clean_weather
 
+
 def raw_consumption(rows):
     """rows: list of (date_heure, nature, consommation)."""
     df = pd.DataFrame(rows, columns=["date_heure", "nature", "consommation"])
@@ -65,7 +66,6 @@ def test_clean_consumption_daylight_saving():
 
     assert len(result) == 24
     assert result["timestamp"].nunique() == 24
-
 
 
 # test 5
