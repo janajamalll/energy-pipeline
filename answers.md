@@ -117,3 +117,21 @@ There is no point in creating a commit if nothing has changed. It would just add
 ### Question 7
 
 Even if we delete the file, the key can still be found in the previous commits because Git keeps the history. The only solution is to disable the old key and create a new one.
+
+## TP4
+
+### Question 1
+
+In July, France is 2 hours ahead of UTC, so the UTC day ends at 2 am the next day in France. If we don't convert the time, we could have some hours in the wrong day and get a wrong peak hour.
+
+### Question 2
+
+The total energy would be too low since we are missing some hours of consumption. The average consumption would not necessarily change much.
+
+### Question 3
+
+The electricity produced in the region is not necessarily consumed in the same region because electricity can be imported and exported. We should put a small note next to this KPI in the dashboard to avoid confusion.
+
+### Exercise A - Test 3
+
+The fourth day is not taken into account because its temperature is above 15°C. We only use cold days to calculate the thermosensitivity.
