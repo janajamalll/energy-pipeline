@@ -135,3 +135,36 @@ The electricity produced in the region is not necessarily consumed in the same r
 ### Exercise A - Test 3
 
 The fourth day is not taken into account because its temperature is above 15°C. We only use cold days to calculate the thermosensitivity.
+
+### Question 4
+
+If we use today's consumption, we are basically giving the answer to the model when in reality we don't know this value yet when making the prediction. This is data leakage.
+
+### Question 5
+
+Days from the same week can be very similar. If we randomly split the data the model could be tested on days similar to the ones it already saw during training so the scores could be higher than they should be
+
+### Question 6
+
+If we calculate the threshold on all the data we would also use information from the test set but this information is supposed to be unknown during training
+
+### Case to examine
+
+The test period goes from June to October so it doesn't include winter when consumption is higher because of the heating. There is no high demand days in the test set, so we can't properly evaluate the model. 
+That's why we need a longer test period.
+
+### Question 7
+
+We keep the baseline to have something to compare our models with and see if they actually perform better than a simple model.
+
+### Question 8
+
+I think temperature has a big influence because people consume more electricity when it is cold. So the problem is probably not that difficult. A more difficult task would be to predict high-demand days a week in advance.
+
+### Question 9
+
+Since our data is updated regularly, we might not have the same training and test periods or the same threshold later. We save these values to know under which conditions each model was trained and to compare the results.
+
+### Exercise D
+
+No it's a different run because we trained the models again, wee still have Random Forest as the best model, but MLflow saved it as a new version
