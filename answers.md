@@ -174,7 +174,7 @@ No it's a different run because we trained the models again, wee still have Rand
 We don't have labels since we are doing unsupervised learning so we can't calculate an F1 score and we don't use a test set here
 
 - Silhouette: tells us if the clusters are well separated (higher is better)
-- Davies-Bouldin: measures how similar the clusters are (lower is better)
+- Davies-Bouldin: measures how compact and separated the clusters are (lower is better).
 - Stability: checks if we get similar groups when we run the algorithm several times (higher is better)
 - Smallest cluster: checks if there are enough days in each group
 
@@ -185,7 +185,7 @@ Even if the silhouette score is good  stability of 0.4 means that we don't get t
 ### Question 12
 
 No, having the best score doesn't mean that the groups are the most useful.
-For example 4 clusters could help us understand more types of days than 2 clusters
+For example 4 clusters could help us understand more types of days than 2 clusters, it is up to the domain expert to decide which grouping is more useful.
 
 ### Exercise F - k=2
 
@@ -207,3 +207,14 @@ I would name them:
 - Cluster 3: mostly weekdays in spring and autumn
 
 I would choose k=4 because it gives us more information about the different types of days. With k=2, we mainly see the difference between seasons, but with k=4 we can also see weekends from working days. I think this would be more useful even if the silhouette score is lower.
+
+
+### Exercise G
+
+I added GaussianMixture as a second clustering algorithm and tested it with the same number of clusters as KMeans.KMeans with k=2 still gives the best silhouette score.
+
+
+
+If the algorithm doesn't have a predict method, we can't directly assign a new day to an existing cluster. We would need to run the clustering again or find another way to assign the new day.
+
+With GaussianMixture we don't have this problem because it has a predict method like KMeans.
