@@ -28,6 +28,7 @@ from sklearn.metrics import (
     roc_auc_score,
     silhouette_score,
 )
+from sklearn.mixture import GaussianMixture
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
@@ -139,52 +140,78 @@ def run_classification(hourly: pd.DataFrame, experiment: str = "high-demand-day"
     return pd.DataFrame(results)
 
 
-def stability(profiles: pd.DataFrame, n_clusters: int) -> float:
-    """Mean agreement (adjusted Rand index) between clusterings started from different seeds.
+def stability(profiles: pd.DataFrame, n_clusters: int, algorithm: str = "kmeans") -> float:
+    labelings = []
 
-    1.0 means the same groups every time; values well below 1 mean the groups are fragile.
-    """
-    labelings = [
-        KMeans(n_clusters=n_clusters, n_init=10, random_state=seed).fit_predict(profiles)
-        for seed in STABILITY_SEEDS
-    ]
+    for seed in STABILITY_SEEDS:
+        if algorithm == "kmeans":
+            model = KMeans(n_clusters=n_clusters, n_init=10, random_state=seed)
+        else:
+            model = GaussianMixture(n_components=n_clusters, random_state=seed)
+
+        labelings.append(model.fit_predict(profiles))
+
     return float(np.mean([adjusted_rand_score(a, b) for a, b in combinations(labelings, 2)]))
 
 
 def run_clustering(hourly: pd.DataFrame, experiment: str = "daily-profiles") -> pd.DataFrame:
-    """Cluster the daily profiles for several numbers of clusters, one MLflow run each."""
     profiles = features.daily_profiles(hourly)
-
     mlflow.set_experiment(experiment)
     results = []
-    for n_clusters in CLUSTER_COUNTS:
-        with mlflow.start_run(run_name=f"kmeans_k{n_clusters}") as run:
-            model = KMeans(n_clusters=n_clusters, n_init=10, random_state=RANDOM_STATE)
-            labels = model.fit_predict(profiles)
-            sizes = np.bincount(labels)
-            metrics = {
-                "silhouette": silhouette_score(profiles, labels),
-                "davies_bouldin": davies_bouldin_score(profiles, labels),
-                "stability_ari": stability(profiles, n_clusters),
-                "smallest_cluster_days": int(sizes.min()),
-            }
-            mlflow.log_params({"model": "kmeans", "n_clusters": n_clusters, "days": len(profiles)})
-            mlflow.log_metrics(metrics)
-            mlflow.sklearn.log_model(
-                model,
-                name="model",
-                signature=infer_signature(profiles, labels),
-                input_example=profiles.head(3),
-            )
-            results.append({"run_id": run.info.run_id, "n_clusters": n_clusters, **metrics})
-            logger.info(
-                "k=%d silhouette=%.3f davies_bouldin=%.3f stability=%.3f smallest=%d",
-                n_clusters,
-                metrics["silhouette"],
-                metrics["davies_bouldin"],
-                metrics["stability_ari"],
-                sizes.min(),
-            )
+
+    for algorithm in ["kmeans", "gaussian_mixture"]:
+        for n_clusters in CLUSTER_COUNTS:
+            with mlflow.start_run(run_name=f"{algorithm}_k{n_clusters}") as run:
+                if algorithm == "kmeans":
+                    model = KMeans(
+                        n_clusters=n_clusters,
+                        n_init=10,
+                        random_state=RANDOM_STATE,
+                    )
+                else:
+                    model = GaussianMixture(
+                        n_components=n_clusters,
+                        random_state=RANDOM_STATE,
+                    )
+
+                labels = model.fit_predict(profiles)
+                sizes = np.bincount(labels)
+
+                metrics = {
+                    "silhouette": silhouette_score(profiles, labels),
+                    "davies_bouldin": davies_bouldin_score(profiles, labels),
+                    "stability_ari": stability(profiles, n_clusters, algorithm),
+                    "smallest_cluster_days": int(sizes.min()),
+                }
+
+                mlflow.log_params(
+                    {
+                        "model": algorithm,
+                        "n_clusters": n_clusters,
+                        "n_days": len(profiles),
+                    }
+                )
+
+                mlflow.log_metrics(metrics)
+
+                mlflow.sklearn.log_model(
+                    model,
+                    name="model",
+                    signature=infer_signature(profiles, labels),
+                    input_example=profiles.head(3),
+                )
+
+                results.append(
+                    {
+                        "run_id": run.info.run_id,
+                        "model": algorithm,
+                        "n_clusters": n_clusters,
+                        **metrics,
+                    }
+                )
+
+                logger.info("%s k=%s %s", algorithm, n_clusters, metrics)
+
     return pd.DataFrame(results)
 
 

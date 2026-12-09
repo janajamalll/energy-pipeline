@@ -168,3 +168,42 @@ Since our data is updated regularly, we might not have the same training and tes
 ### Exercise D
 
 No it's a different run because we trained the models again, wee still have Random Forest as the best model, but MLflow saved it as a new version
+
+### Question 10
+
+We don't have labels since we are doing unsupervised learning so we can't calculate an F1 score and we don't use a test set here
+
+- Silhouette: tells us if the clusters are well separated (higher is better)
+- Davies-Bouldin: measures how similar the clusters are (lower is better)
+- Stability: checks if we get similar groups when we run the algorithm several times (higher is better)
+- Smallest cluster: checks if there are enough days in each group
+
+### Question 11
+
+Even if the silhouette score is good  stability of 0.4 means that we don't get the same groups every time we run, so the results are not really reliable.
+
+### Question 12
+
+No, having the best score doesn't mean that the groups are the most useful.
+For example 4 clusters could help us understand more types of days than 2 clusters
+
+### Exercise F - k=2
+
+Cluster 0 mainly contains days from the colder months, while cluster 1 contains days from the warmer months
+
+The weekday/weekend proportions are almost the same in both clusters, so the groups seem to be more related to the season.
+
+Cluster 0 has a more balanced look with an evening peak, while cluster 1 has lower consumption during the night and a higher peak around midday
+
+I would name them:
+- Cluster 0: Cold season days
+- Cluster 1: warm season days
+
+### Exercise F - k=4
+
+- Cluster 0: mostly summer days with a peak around midday
+- Cluster 1: mostly weekends
+- Cluster 2: mostly winter days with a peak in the evening
+- Cluster 3: mostly weekdays in spring and autumn
+
+I would choose k=4 because it gives us more information about the different types of days. With k=2, we mainly see the difference between seasons, but with k=4 we can also see weekends from working days. I think this would be more useful even if the silhouette score is lower.
