@@ -236,3 +236,5 @@ L'utilisateur risquerait donc de voir les anciennes données au lieu des nouvell
 Cela permet de séparer les calculs de l'interface et de tester les fonctions indépendamment de Streamlit. Si on change d'outil pour l'application, on pourra réutiliser les mêmes fonctions sans réécrire les calculs.
 
 
+### Q5
+Le code, les données et les modèles exportés sont récupérés directement depuis le dépôt GitHub. Les bibliothèques sont installées avec uv sync à partir des fichiers pyproject.toml et uv.lock, ce qui permet de recréer l'environnement sans avoir besoin des fichiers locaux du projet original.

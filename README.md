@@ -170,3 +170,22 @@ We can run the pipeline multiple times without creating duplicates because we ke
 - Every morning at 05:17 UTC, the pipeline runs automatically to get the data from the last 10 days and update our table if needed.
 - We can also run the refresh workflow manually from GitHub.
 - We can check if everything worked by going to the Actions tab on GitHub.
+
+
+### TP5
+## Application
+
+Pour lancer l'application Streamlit en local :
+
+```bash
+uv run streamlit run app/streamlit_app.py
+```
+
+L'application est accessible à l'adresse http://localhost:8501.
+
+Elle contient quatre onglets :
+
+- Indicators : indicateurs et visualisations de la consommation.
+- High-demand day : prédiction des journées de forte demande.
+- Types of day : visualisation des clusters.
+- Monitoring : suivi de la qualité et de la fraîcheur des données.
