@@ -238,3 +238,26 @@ Cela permet de séparer les calculs de l'interface et de tester les fonctions in
 
 ### Q5
 Le code, les données et les modèles exportés sont récupérés directement depuis le dépôt GitHub. Les bibliothèques sont installées avec uv sync à partir des fichiers pyproject.toml et uv.lock, ce qui permet de recréer l'environnement sans avoir besoin des fichiers locaux du projet original.
+
+## TP6
+
+### Q1
+Si on compare avec les 30 jours précédents, on risque de détecter du drift chaque automne à cause de la baisse naturelle des températures. Si on compare avec tout l'historique, on mélange les différentes saisons. Comparer la même période de l'année précédente permet de limiter l'effet de la saisonnalité.
+
+### Q2
+La température moyenne est de 11,71 degreeC contre 10,05 degreeC l'année précédente, soit une différence de 1,66 degreeC
+
+Cela ne signifie pas que le pipeline est défaillant, car cette différence peut être liée aux conditions météorologiques
+
+Concernant le modèle, on ne peut pas savoir s'il est toujours aussi performant sans l'évaluer sur les données récentes
+
+
+### Q3
+Le drift ne bloque pas le workflow car un changement dans les données peut être naturel et ne signifie pas forcément qu'il y a une erreur. Par contre, les données anciennes ou incomplètes peuvent rendre les résultats incorrects. On pourrait rendre le drift bloquant s'il entraîne une baisse importante des performances du modèle.
+
+
+### Q4
+Sans préciser la méthode, Evidently utilise le test de Kolmogorov-Smirnov, qui retourne une p-value. Avec ce test, le drift est détecté lorsque la p-value est inférieure au seuil, contrairement à Wasserstein. La condition `value > threshold` donnerait donc un résultat incorrect.
+
+### Exercise B
+C'est le controe de complétude qui détecte le probleme, car il manque 72 heures, soit 10 % des données. Le controle de fraîcheur ne détecte rien puisque la dernière donnée est toujours récente
