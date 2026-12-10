@@ -218,3 +218,21 @@ I added GaussianMixture as a second clustering algorithm and tested it with the 
 If the algorithm doesn't have a predict method, we can't directly assign a new day to an existing cluster. We would need to run the clustering again or find another way to assign the new day.
 
 With GaussianMixture we don't have this problem because it has a predict method like KMeans.
+
+
+## TP5
+
+### Question 1
+Il faut vérifier les dates d'entraînement et de test pour voir si les données sont toujours représentatives, le seuil utilisé pour définir une journée de forte demande et les métriques pour voir si les performances du modèle ont diminué.
+
+### Question 2
+On peut charger ce fichier car c'est nous qui avons entraîné et exporté le modèle depuis MLflow. Par contre, si le fichier vient d'une source inconnue, son chargement peut être dangereux car il peut exécuter du code malveillant.
+
+### Q3
+Sans le paramètre ttl, les anciennes données pourraient rester en cache meme apres la mise à jour quotidienne.
+L'utilisateur risquerait donc de voir les anciennes données au lieu des nouvelles.
+
+### Q4
+Cela permet de séparer les calculs de l'interface et de tester les fonctions indépendamment de Streamlit. Si on change d'outil pour l'application, on pourra réutiliser les mêmes fonctions sans réécrire les calculs.
+
+
