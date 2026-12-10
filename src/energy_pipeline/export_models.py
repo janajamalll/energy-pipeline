@@ -23,9 +23,7 @@ def export(name: str, models_dir: Path = MODELS_DIR) -> Path:
         key=lambda v: int(v.version),
     )
     run = client.get_run(version.run_id)
-    model = mlflow.sklearn.load_model(
-        f"models:/{name}/{version.version}"
-    )
+    model = mlflow.sklearn.load_model(f"models:/{name}/{version.version}")
 
     models_dir.mkdir(parents=True, exist_ok=True)
     model_path = models_dir / f"{name}.joblib"
@@ -37,19 +35,11 @@ def export(name: str, models_dir: Path = MODELS_DIR) -> Path:
         "run_id": version.run_id,
         "exported_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "params": dict(run.data.params),
-        "metrics": {
-            key: round(value, 4)
-            for key, value in run.data.metrics.items()
-        },
+        "metrics": {key: round(value, 4) for key, value in run.data.metrics.items()},
     }
 
-    (models_dir / f"{name}.json").write_text(
-        json.dumps(card, indent=2), encoding="utf-8"
-    )
-    logger.info(
-        "exported %s version %s to %s",
-        name, version.version, model_path
-    )
+    (models_dir / f"{name}.json").write_text(json.dumps(card, indent=2), encoding="utf-8")
+    logger.info("exported %s version %s to %s", name, version.version, model_path)
     return model_path
 
 
