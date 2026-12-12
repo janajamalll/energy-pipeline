@@ -261,3 +261,17 @@ Sans préciser la méthode, Evidently utilise le test de Kolmogorov-Smirnov, qui
 
 ### Exercise B
 C'est le controe de complétude qui détecte le probleme, car il manque 72 heures, soit 10 % des données. Le controle de fraîcheur ne détecte rien puisque la dernière donnée est toujours récente
+
+### Q5
+Sans `if: always()`, le rapport HTML ne serait pas sauvegardé et le fichier JSON ne serait pas mis à jour en cas d'échec. On aurait donc moins d'informations pour comprendre le problème.
+
+
+### Q6
+c'est le responsable du workflow qui reçoit la notification. Pour informer tout le groupe on pourrait envoyer une alerte sur un canal partagé, par exemple Teams
+
+### Exercice c
+Sur les 30 derniers jours la précision est passée de 97,44 % à 66,67 % et le recall de 80,85 % à 50 %. Le modèle est alors moins performant sur cette période cela pourrait être lié aux changements observés dans les données
+
+
+### Exercice D
+La proportion du cluster 0 est passée de 93,10 % à 79,31 %, tandis que celle du cluster 1 est passée de 6,90 % à 20,69 %. On observe plus de journées avec un profil de consommation de saison chaude que sur la même période l'année précédente. Cela peut être lié aux températures plus élevees

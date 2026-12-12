@@ -11,10 +11,13 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
+import joblib
 import pandas as pd
 from evidently import Report
 from evidently.presets import DataDriftPreset, DataSummaryPreset
+from sklearn.metrics import precision_score, recall_score
 
+from energy_pipeline import features, kpis
 from energy_pipeline.config import PROJECT_ROOT, load_config
 from energy_pipeline.pipeline import OUTPUT_NAME
 
@@ -97,6 +100,43 @@ def drift_report(reference: pd.DataFrame, current: pd.DataFrame, html_path: Path
     return drifted
 
 
+def classifier_performance(hourly: pd.DataFrame) -> dict:
+    model = joblib.load(PROJECT_ROOT / "models" / "high-demand-classifier.joblib")
+
+    card = json.loads(
+        (PROJECT_ROOT / "models" / "high-demand-classifier.json").read_text(encoding="utf-8")
+    )
+
+    threshold = float(card["params"]["threshold_mw"])
+
+    daily = kpis.daily_summary(hourly)
+    table = features.build_daily_features(daily)
+    recent = table.tail(30)
+
+    y_true = (recent["mean_mw"] > threshold).astype(int)
+    y_pred = model.predict(recent[features.CLASSIFIER_FEATURES])
+
+    return {
+        "precision": round(float(precision_score(y_true, y_pred, zero_division=0)), 4),
+        "recall": round(float(recall_score(y_true, y_pred, zero_division=0)), 4),
+    }
+
+
+def cluster_shares(reference: pd.DataFrame, current: pd.DataFrame) -> dict:
+    model = joblib.load(PROJECT_ROOT / "models" / "daily-profile-clusters.joblib")
+
+    reference_profiles = features.daily_profiles(reference)
+    current_profiles = features.daily_profiles(current)
+
+    reference_labels = pd.Series(model.predict(reference_profiles))
+    current_labels = pd.Series(model.predict(current_profiles))
+
+    return {
+        "reference": reference_labels.value_counts(normalize=True).sort_index().to_dict(),
+        "current": current_labels.value_counts(normalize=True).sort_index().to_dict(),
+    }
+
+
 def run(reports_dir: Path = REPORTS_DIR, now: datetime | None = None) -> dict:
     """Compute every check, write reports/monitoring.html and reports/monitoring.json."""
     hourly = pd.read_parquet(load_config().data_dir / "processed" / OUTPUT_NAME)
@@ -109,6 +149,8 @@ def run(reports_dir: Path = REPORTS_DIR, now: datetime | None = None) -> dict:
         "reference_period": [str(reference["timestamp"].min()), str(reference["timestamp"].max())],
         "current_period": [str(current["timestamp"].min()), str(current["timestamp"].max())],
         "drift": drift_report(reference, current, reports_dir / "monitoring.html"),
+        "classifier_performance": classifier_performance(hourly),
+        "cluster_shares": cluster_shares(reference, current),
     }
     (reports_dir / "monitoring.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     return summary

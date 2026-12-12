@@ -189,3 +189,19 @@ Elle contient quatre onglets :
 - High-demand day : prédiction des journées de forte demande.
 - Types of day : visualisation des clusters.
 - Monitoring : suivi de la qualité et de la fraîcheur des données.
+
+
+## TP 6
+## Monitoring
+
+Le monitoring permet de surveiller automatiquement la qualité des données après chaque actualisation.
+
+- **Fraîcheur :** les données ne doivent pas dater de plus de 72 heures.
+- **Complétude :** il ne doit pas manquer plus de 2 % des heures sur les 30 derniers jours.
+- **Drift :** comparaison des distributions des données avec la même période de l'année précédente.
+- **Performance du modèle :** calcul de la précision et du recall sur les 30 derniers jours.
+- **Clustering :** comparaison des proportions des clusters entre les deux périodes.
+
+Si le contrôle de fraîcheur ou de complétude échoue, le workflow GitHub Actions passe en rouge. Le drift est signalé mais ne bloque pas le workflow.
+
+Le rapport HTML est disponible dans les artifacts GitHub Actions pendant 14 jours. Le fichier `reports/monitoring.json` contient le résumé des résultats.
